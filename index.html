@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AEGIS-Q · Terminal designed by musty</title>
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   AEGIS-Q · DESIGN SYSTEM
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#06080d;
+  --bg2:#0a0e16;
+  --panel:rgba(17,21,31,.72);
+  --panel-solid:#11151f;
+  --border:rgba(64,80,110,.28);
+  --border-hi:rgba(91,156,245,.35);
+  --text:#c9d1dc;
+  --text-hi:#eef3fa;
+  --muted:#5b6a80;
+  --muted2:#3d4a5e;
+  --green:#3dd68c;
+  --green-soft:rgba(61,214,140,.12);
+  --red:#f4577a;
+  --red-soft:rgba(244,87,122,.12);
+  --amber:#f0b232;
+  --amber-soft:rgba(240,178,50,.12);
+  --blue:#5b9cf5;
+  --blue-soft:rgba(91,156,245,.12);
+  --purple:#a78bfa;
+  --purple-soft:rgba(167,139,250,.12);
+  --cyan:#2dd4bf;
+  --mono:'JetBrains Mono','SF Mono','Cascadia Code',ui-monospace,monospace;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:12px;
+  --r-sm:8px;
+  --shadow:0 8px 32px rgba(0,0,0,.45);
+  --glow-g:0 0 20px rgba(61,214,140,.25);
+  --glow-b:0 0 20px rgba(91,156,245,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{
+  padding:0;min-height:100vh;
+  background:
+    radial-gradient(1200px 600px at 15% -10%,rgba(61,214,140,.06),transparent 60%),
+    radial-gradient(1000px 500px at 90% 10%,rgba(91,156,245,.05),transparent 60%),
+    radial-gradient(800px 400px at 50% 110%,rgba(167,139,250,.04),transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+
+/* ═══ TOPBAR ═══ */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;gap:20px;
+  padding:14px 24px;
+  background:rgba(6,8,13,.82);
+  backdrop-filter:blur(20px) saturate(140%);
+  border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:40px;height:40px;border-radius:10px;
+  background:linear-gradient(135deg,rgba(61,214,140,.18),rgba(91,156,245,.12));
+  border:1px solid rgba(61,214,140,.4);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:12px;font-weight:700;color:var(--green);
+  letter-spacing:1px;position:relative;overflow:hidden;
+}
+.brand-mark::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 30%,rgba(61,214,140,.25) 50%,transparent 70%);
+  animation:sheen 4s infinite;
+}
+@keyframes sheen{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+.brand-txt h1{font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:2.5px;color:var(--text-hi)}
+.brand-txt span{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.topbar-spacer{flex:1}
+.top-stats{display:flex;gap:22px;font-family:var(--mono);font-size:11px}
+.top-stat{display:flex;flex-direction:column;gap:1px}
+.top-stat .k{color:var(--muted);font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.top-stat .v{color:var(--text-hi);font-weight:600;font-size:13px}
+.top-stat .v.g{color:var(--green)}
+.top-stat .v.r{color:var(--red)}
+.mode-pill{
+  display:flex;align-items:center;gap:7px;
+  padding:6px 12px;border-radius:20px;
+  background:rgba(61,214,140,.08);border:1px solid rgba(61,214,140,.3);
+  font-family:var(--mono);font-size:10px;font-weight:600;color:var(--green);
+  letter-spacing:1px;
+}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+
+/* ═══ LAYOUT ═══ */
+.shell{padding:20px 24px 40px;max-width:1680px;margin:0 auto}
+.grid-12{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.col-8{grid-column:span 8}
+.col-4{grid-column:span 4}
+.col-6{grid-column:span 6}
+.col-12{grid-column:span 12}
+@media(max-width:1200px){
+  .col-8,.col-4,.col-6{grid-column:span 12}
+}
+
+/* ═══ PANEL ═══ */
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  backdrop-filter:blur(16px);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  position:relative;
+}
+.panel::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(91,156,245,.4),transparent);
+  opacity:.6;
+}
+.panel-head{
+  display:flex;align-items:center;gap:10px;
+  padding:13px 16px;border-bottom:1px solid var(--border);
+  background:rgba(10,14,22,.5);
+}
+.panel-head h2{
+  font-family:var(--mono);font-size:10px;font-weight:600;
+  letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;
+}
+.panel-head .spacer{flex:1}
+.badge{
+  font-family:var(--mono);font-size:9px;font-weight:600;
+  padding:3px 8px;border-radius:4px;letter-spacing:.6px;
+  background:var(--blue-soft);color:var(--blue);
+  border:1px solid rgba(91,156,245,.25);
+}
+.badge.g{background:var(--green-soft);color:var(--green);border-color:rgba(61,214,140,.25)}
+.badge.a{background:var(--amber-soft);color:var(--amber);border-color:rgba(240,178,50,.25)}
+.badge.p{background:var(--purple-soft);color:var(--purple);border-color:rgba(167,139,250,.25)}
+.badge.r{background:var(--red-soft);color:var(--red);border-color:rgba(244,87,122,.25)}
+.panel-body{padding:16px}
+
+/* ═══ KPI CARDS ═══ */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+@media(max-width:900px){.kpi-row{grid-template-columns:repeat(2,1fr)}}
+.kpi{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--r);
+  padding:14px 16px;backdrop-filter:blur(16px);
+  position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s;
+}
+.kpi:hover{border-color:var(--border-hi);transform:translateY(-1px)}
+.kpi::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent,var(--blue)),transparent);
+  opacity:.5;
+}
+.kpi .k{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px}
+.kpi .v{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--text-hi);letter-spacing:-.5px}
+.kpi .v.g{color:var(--green)}
+.kpi .v.r{color:var(--red)}
+.kpi .v.a{color:var(--amber)}
+.kpi .sub{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:4px}
+.kpi .delta{font-size:10px;margin-left:6px;font-weight:600}
+.kpi .delta.up{color:var(--green)}
+.kpi .delta.down{color:var(--red)}
+
+/* ═══ FEED TABLE ═══ */
+.feed-wrap{overflow-x:auto;max-height:460px;overflow-y:auto}
+.feed{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11px}
+.feed th{
+  position:sticky;top:0;z-index:2;
+  text-align:left;padding:9px 12px;font-weight:500;font-size:9px;
+  letter-spacing:1px;color:var(--muted);text-transform:uppercase;
+  background:var(--panel-solid);border-bottom:1px solid var(--border);
+}
+.feed td{padding:8px 12px;border-bottom:1px solid rgba(64,80,110,.12);white-space:nowrap}
+.feed tr{cursor:pointer;transition:background .15s}
+.feed tr:hover{background:rgba(91,156,245,.06)}
+.feed tr.selected{background:rgba(91,156,245,.1);box-shadow:inset 2px 0 0 var(--blue)}
+.reg-pill{font-weight:600;font-size:9px;padding:2px 7px;border-radius:3px;letter-spacing:.6px}
+.reg-pill.bull{color:var(--green);background:var(--green-soft)}
+.reg-pill.bear{color:var(--red);background:var(--red-soft)}
+.reg-pill.range{color:var(--amber);background:var(--amber-soft)}
+.dec-pill{font-weight:600;font-size:9px;padding:2px 8px;border-radius:3px;letter-spacing:.4px}
+.dec-pill.execute{color:var(--green);background:var(--green-soft);border:1px solid rgba(61,214,140,.3)}
+.dec-pill.skip{color:var(--muted);background:rgba(91,106,128,.1);border:1px solid rgba(91,106,128,.2)}
+.dec-pill.hold{color:var(--blue);background:var(--blue-soft);border:1px solid rgba(91,156,245,.25)}
+.dec-pill.exit{color:var(--amber);background:var(--amber-soft);border:1px solid rgba(240,178,50,.25)}
+.dec-pill.blocked{color:var(--red);background:var(--red-soft);border:1px solid rgba(244,87,122,.25)}
+.reason{color:var(--muted);font-size:10px}
+.prob{font-variant-numeric:tabular-nums}
+.prob.hi{color:var(--green)}
+.prob.mid{color:var(--blue)}
+.prob.lo{color:var(--muted)}
+
+/* ═══ BAR ZOOM ═══ */
+.zoom-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.zoom-title{font-family:var(--mono);font-size:12px;color:var(--text-hi);font-weight:600}
+.zoom-title .muted{color:var(--muted);font-weight:400}
+.zoom-price{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--green)}
+.layers{display:flex;flex-direction:column;gap:6px}
+.layer{
+  display:flex;gap:12px;padding:9px 12px;
+  background:rgba(255,255,255,.015);
+  border-left:2px solid var(--muted2);
+  border-radius:0 6px 6px 0;
+  transition:all .25s;
+}
+.layer:hover{background:rgba(255,255,255,.03);border-left-color:var(--blue)}
+.layer.active{border-left-color:var(--green);background:var(--green-soft)}
+.layer-tag{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:1px;color:var(--muted);min-width:22px;padding-top:2px}
+.layer-body{font-family:var(--mono);font-size:11px;line-height:1.7;flex:1}
+.layer-body .k{color:var(--muted)}
+.layer-body .v{color:var(--text)}
+.layer-body .g{color:var(--green)}
+.layer-body .r{color:var(--red)}
+.layer-body .b{color:var(--blue)}
+.layer-body .p{color:var(--purple)}
+.layer-body .a{color:var(--amber)}
+.layer-body .c{color:var(--cyan)}
+
+/* ═══ DECISION TREE ═══ */
+.tree{padding:14px 16px;font-family:var(--mono);font-size:11px}
+.tree-node{display:flex;align-items:center;gap:10px;padding:5px 0;position:relative}
+.tree-node .nd{width:7px;height:7px;border-radius:50%;flex-shrink:0;position:relative}
+.tree-node.pass .nd{background:var(--green);box-shadow:0 0 8px var(--green)}
+.tree-node.fail .nd{background:var(--red);box-shadow:0 0 8px var(--red)}
+.tree-node.hold .nd{background:var(--muted)}
+.tree-node .lbl{color:var(--text);font-weight:500}
+.tree-node .sub{color:var(--muted);margin-left:auto;font-size:10px}
+.tree-branch{margin-left:19px;padding-left:16px;border-left:1px dashed rgba(64,80,110,.4)}
+.tree-sep{height:1px;background:var(--border);margin:8px 0}
+
+/* ═══ SHIELD BARS ═══ */
+.shields{display:flex;flex-direction:column;gap:10px}
+.shield-row{display:flex;align-items:center;gap:12px}
+.shield-name{font-family:var(--mono);font-size:9px;color:var(--muted);min-width:100px;letter-spacing:.6px}
+.shield-track{flex:1;height:8px;background:rgba(10,14,22,.8);border-radius:4px;overflow:hidden;position:relative}
+.shield-fill{height:100%;border-radius:4px;transition:width 1s cubic-bezier(.16,1,.3,1);position:relative}
+.shield-fill::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);
+  animation:shimmer 2.4s infinite;
+}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.shield-pct{font-family:var(--mono);font-size:10px;color:var(--text);font-weight:600;min-width:42px;text-align:right}
+
+/* ═══ BACKTEST ═══ */
+.bt-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+@media(max-width:700px){.bt-grid{grid-template-columns:1fr}}
+.bt-item{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;padding:7px 0;border-bottom:1px solid rgba(64,80,110,.15)}
+.bt-item .k{color:var(--muted)}
+.bt-item .v{color:var(--text);font-weight:600}
+.bt-item .v.ok{color:var(--green)}
+.bt-item .v.warn{color:var(--amber)}
+.bt-item .v.bad{color:var(--red)}
+.verdict{
+  display:flex;align-items:center;gap:10px;
+  padding:13px 16px;margin-top:14px;
+  border:1px solid rgba(61,214,140,.35);
+  background:linear-gradient(135deg,rgba(61,214,140,.1),rgba(61,214,140,.03));
+  border-radius:var(--r-sm);font-family:var(--mono);font-size:11px;font-weight:700;
+  color:var(--green);letter-spacing:1.2px;
+  box-shadow:var(--glow-g);
+}
+.verdict svg{width:16px;height:16px}
+.verdict.reject{border-color:rgba(244,87,122,.35);background:linear-gradient(135deg,rgba(244,87,122,.1),rgba(244,87,122,.03));color:var(--red);box-shadow:0 0 20px rgba(244,87,122,.2)}
+
+/* ═══ BUTTONS ═══ */
+.btn{
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.8px;
+  padding:8px 14px;border-radius:6px;cursor:pointer;
+  background:rgba(91,156,245,.1);border:1px solid rgba(91,156,245,.3);
+  color:var(--blue);transition:all .2s;text-transform:uppercase;
+}
+.btn:hover{background:rgba(91,156,245,.2);transform:translateY(-1px);box-shadow:0 4px 12px rgba(91,156,245,.2)}
+.btn:active{transform:translateY(0)}
+.btn.g{background:var(--green-soft);border-color:rgba(61,214,140,.3);color:var(--green)}
+.btn.g:hover{background:rgba(61,214,140,.2);box-shadow:0 4px 12px rgba(61,214,140,.2)}
+.btn.sm{padding:5px 10px;font-size:9px}
+
+/* ═══ EQUITY CHART ═══ */
+.chart-wrap{padding:12px 16px 16px}
+.chart-svg{width:100%;height:140px;display:block}
+
+/* ═══ STATUS FOOTER ═══ */
+.statusbar{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  padding:12px 20px;margin-top:20px;
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--r);
+  font-family:var(--mono);font-size:10px;color:var(--muted);
+  backdrop-filter:blur(16px);
+}
+.statusbar b{color:var(--text);font-weight:600}
+.statusbar .sep{color:var(--muted2)}
+
+/* ═══ TOAST ═══ */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:100;
+  background:var(--panel-solid);border:1px solid var(--border-hi);
+  border-radius:var(--r-sm);padding:12px 16px;
+  font-family:var(--mono);font-size:11px;color:var(--text);
+  box-shadow:var(--shadow);opacity:0;transform:translateY(12px);
+  transition:all .35s cubic-bezier(.16,1,.3,1);pointer-events:none;
+  max-width:320px;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast .t-title{font-weight:700;color:var(--green);margin-bottom:3px;font-size:10px;letter-spacing:1px}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ TOPBAR ═══════════ -->
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">AQ</div>
+    <div class="brand-txt">
+      <h1>AEGIS-Q</h1>
+      <span>Regime · Meta · Risk · Quant</span>
+    </div>
+  </div>
+  <div class="topbar-spacer"></div>
+  <div class="top-stats">
+    <div class="top-stat"><span class="k">Equity</span><span class="v g" id="topEquity">10,000.00</span></div>
+    <div class="top-stat"><span class="k">Daily P&L</span><span class="v r" id="topPnl">−2.94%</span></div>
+    <div class="top-stat"><span class="k">Positions</span><span class="v" id="topPos">0 / 3</span></div>
+    <div class="top-stat"><span class="k">Regime</span><span class="v" id="topReg">BEAR</span></div>
+  </div>
+  <div class="mode-pill"><span class="live-dot"></span> PAPER · BTC/USDT · 1h</div>
+</div>
+
+<!-- ═══════════ SHELL ═══════════ -->
+<div class="shell">
+
+  <!-- KPI ROW -->
+  <div class="kpi-row">
+    <div class="kpi" style="--accent:var(--green)">
+      <div class="k">Profit Factor</div>
+      <div class="v g">1.63</div>
+      <div class="sub">target 1.5 – 2.0</div>
+    </div>
+    <div class="kpi" style="--accent:var(--blue)">
+      <div class="k">Expectancy / trade</div>
+      <div class="v g">+0.31%</div>
+      <div class="sub">positive across folds</div>
+    </div>
+    <div class="kpi" style="--accent:var(--amber)">
+      <div class="k">Max Drawdown</div>
+      <div class="v a">−17.8%</div>
+      <div class="sub">cap −20%</div>
+    </div>
+    <div class="kpi" style="--accent:var(--purple)">
+      <div class="k">Win Rate</div>
+      <div class="v">52.4%</div>
+      <div class="sub">412 trades · 24 folds</div>
+    </div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="grid-12">
+
+    <!-- FEED (col 8) -->
+    <div class="panel col-8">
+      <div class="panel-head">
+        <h2>Live Feed</h2>
+        <span class="badge">12 bars</span>
+        <div class="spacer"></div>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--muted)">click a row → inspect</span>
+      </div>
+      <div class="feed-wrap">
+        <table class="feed">
+          <thead>
+            <tr>
+              <th>bar</th><th>close</th><th>regime</th><th>atr</th>
+              <th>p1</th><th>p2</th><th>decision</th><th>reason</th>
+            </tr>
+          </thead>
+          <tbody id="feedBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SHIELDS (col 4) -->
+    <div class="panel col-4">
+      <div class="panel-head">
+        <h2>Three Shields</h2>
+        <span class="badge g">attrition</span>
+      </div>
+      <div class="panel-body">
+        <div class="shields">
+          <div class="shield-row">
+            <span class="shield-name">RAW SIGNALS</span>
+            <div class="shield-track"><div class="shield-fill" style="width:100%;background:linear-gradient(90deg,var(--blue),var(--cyan))"></div></div>
+            <span class="shield-pct">100%</span>
+          </div>
+          <div class="shield-row">
+            <span class="shield-name">after REGIME</span>
+            <div class="shield-track"><div class="shield-fill" style="width:60%;background:linear-gradient(90deg,var(--green),var(--cyan))"></div></div>
+            <span class="shield-pct">60%</span>
+          </div>
+          <div class="shield-row">
+            <span class="shield-name">after META</span>
+            <div class="shield-track"><div class="shield-fill" style="width:25%;background:linear-gradient(90deg,var(--purple),var(--blue))"></div></div>
+            <span class="shield-pct">25%</span>
+          </div>
+          <div class="shield-row">
+            <span class="shield-name">after RISK</span>
+            <div class="shield-track"><div class="shield-fill" style="width:20%;background:linear-gradient(90deg,var(--green),var(--amber))"></div></div>
+            <span class="shield-pct">20%</span>
+          </div>
+        </div>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.7">
+          <div><span style="color:var(--green)">▸</span> Regime gate kills counter-trend signals</div>
+          <div><span style="color:var(--purple)">▸</span> Meta filter kills low-confidence signals</div>
+          <div><span style="color:var(--amber)">▸</span> Risk gate kills cap-breaching signals</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BAR ZOOM (col 8) -->
+    <div class="panel col-8">
+      <div class="panel-head">
+        <h2>Bar Zoom</h2>
+        <span class="badge" id="zoomBadge">12-19 10:00 · execution</span>
+      </div>
+      <div class="panel-body">
+        <div class="zoom-head">
+          <div class="zoom-title" id="zoomTitle">BTC/USDT <span class="muted">· close</span> <span class="zoom-price" id="zoomPrice">94,380</span></div>
+          <div id="zoomDecision"></div>
+        </div>
+        <div class="layers" id="layers"></div>
+      </div>
+    </div>
+
+    <!-- DECISION TREE (col 4) -->
+    <div class="panel col-4">
+      <div class="panel-head">
+        <h2>Decision Tree</h2>
+        <span class="badge p" id="treeBadge">current bar</span>
+      </div>
+      <div class="tree" id="tree"></div>
+    </div>
+
+    <!-- EQUITY CHART (col 6) -->
+    <div class="panel col-6">
+      <div class="panel-head">
+        <h2>Equity Curve</h2>
+        <span class="badge">walk-forward · 24 folds</span>
+      </div>
+      <div class="chart-wrap">
+        <svg class="chart-svg" id="equityChart" viewBox="0 0 600 140" preserveAspectRatio="none"></svg>
+      </div>
+    </div>
+
+    <!-- BACKTEST VERDICT (col 6) -->
+    <div class="panel col-6">
+      <div class="panel-head">
+        <h2>Backtest Verdict</h2>
+        <span class="badge g">promotion gate</span>
+        <div class="spacer"></div>
+        <button class="btn sm" id="runBacktest">▶ run</button>
+      </div>
+      <div class="panel-body">
+        <div class="bt-grid" id="btGrid"></div>
+        <div class="verdict" id="verdict">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+          PROMOTE TO PAPER
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- STATUS BAR -->
+  <div class="statusbar">
+    <span>model <b>a3f9c2…</b> <span class="sep">·</span> meta <b>b7e1d4…</b> <span class="sep">·</span> data <b>2024-01 → 2026-12</b></span>
+    <span>positions <b id="sbPos">0 open</b> <span class="sep">·</span> daily <b id="sbPnl">−2.94%</b> <span class="sep">·</span> halt <b>00:00</b></span>
+  </div>
+</div>
+
+<!-- ═══════════ TOAST ═══════════ -->
+<div class="toast" id="toast">
+  <div class="t-title" id="toastTitle">SIGNAL</div>
+  <div id="toastBody"></div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   AEGIS-Q · PROTOTYPE ENGINE
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── DATA: 12-bar live feed ── */
+const feed = [
+  {id:0,  bar:'12-19 09:00', close:94210, regime:'BULL',  atr:410, p1:0.68, p2:0.58, dec:'SKIP',    reason:'META_LOW'},
+  {id:1,  bar:'12-19 10:00', close:94380, regime:'BULL',  atr:412, p1:0.71, p2:0.63, dec:'EXECUTE', reason:'0.25× LONG'},
+  {id:2,  bar:'12-19 11:00', close:94120, regime:'BULL',  atr:418, p1:null, p2:null, dec:'HOLD',    reason:'in position'},
+  {id:3,  bar:'12-19 12:00', close:94650, regime:'BULL',  atr:405, p1:null, p2:null, dec:'HOLD',    reason:'in position'},
+  {id:4,  bar:'12-19 13:00', close:95900, regime:'BULL',  atr:398, p1:null, p2:null, dec:'EXIT',    reason:'PROFIT BARRIER'},
+  {id:5,  bar:'12-19 14:00', close:96040, regime:'BULL',  atr:401, p1:0.74, p2:0.81, dec:'EXECUTE', reason:'1.50× LONG'},
+  {id:6,  bar:'12-19 15:00', close:95880, regime:'BULL',  atr:405, p1:null, p2:null, dec:'HOLD',    reason:'in position'},
+  {id:7,  bar:'12-19 16:00', close:95420, regime:'BULL',  atr:410, p1:null, p2:null, dec:'HOLD',    reason:'in position'},
+  {id:8,  bar:'12-19 17:00', close:95980, regime:'BULL',  atr:402, p1:null, p2:null, dec:'HOLD',    reason:'in position'},
+  {id:9,  bar:'12-19 18:00', close:94100, regime:'RANGE', atr:420, p1:null, p2:null, dec:'EXIT',    reason:'REGIME FLIP'},
+  {id:10, bar:'12-19 19:00', close:93900, regime:'BEAR',  atr:425, p1:0.61, p2:0.49, dec:'SKIP',    reason:'META_LOW'},
+  {id:11, bar:'12-19 20:00', close:93100, regime:'BEAR',  atr:430, p1:0.69, p2:0.57, dec:'BLOCKED', reason:'DAILY_CAP'},
+];
+
+let selectedId = 1;
+
+/* ── RENDER FEED ── */
+const feedBody = document.getElementById('feedBody');
+function renderFeed(){
+  feedBody.innerHTML = '';
+  feed.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    tr.dataset.id = r.id;
+    if(r.id === selectedId) tr.classList.add('selected');
+    const regCls = r.regime.toLowerCase();
+    const decCls = r.dec.toLowerCase();
+    const p1Cls = r.p1==null ? 'lo' : (r.p1>=0.7?'hi':r.p1>=0.55?'mid':'lo');
+    const p2Cls = r.p2==null ? 'lo' : (r.p2>=0.7?'hi':r.p2>=0.55?'mid':'lo');
+    tr.innerHTML = `
+      <td style="color:var(--muted)">${r.bar}</td>
+      <td>${r.close.toLocaleString()}</td>
+      <td><span class="reg-pill ${regCls}">${r.regime}</span></td>
+      <td style="color:var(--muted)">${r.atr}</td>
+      <td class="prob ${p1Cls}">${r.p1==null?'—':r.p1.toFixed(2)}</td>
+      <td class="prob ${p2Cls}">${r.p2==null?'—':r.p2.toFixed(2)}</td>
+      <td><span class="dec-pill ${decCls}">${r.dec}</span></td>
+      <td class="reason">${r.reason}</td>
+    `;
+    tr.style.opacity = '0';
+    tr.style.transform = 'translateY(4px)';
+    tr.style.transition = 'opacity .35s ease, transform .35s ease, background .15s';
+    tr.addEventListener('click', () => selectBar(r.id));
+    feedBody.appendChild(tr);
+    setTimeout(() => { tr.style.opacity = '1'; tr.style.transform = 'translateY(0)'; }, 40 * i);
+  });
+}
+
+function selectBar(id){
+  selectedId = id;
+  document.querySelectorAll('.feed tr').forEach(tr => {
+    tr.classList.toggle('selected', +tr.dataset.id === id);
+  });
+  renderZoom();
+  renderTree();
+}
+
+/* ── RENDER BAR ZOOM ── */
+const layersEl = document.getElementById('layers');
+function renderZoom(){
+  const r = feed.find(x => x.id === selectedId);
+  document.getElementById('zoomBadge').textContent = `${r.bar} · ${r.dec.toLowerCase()}`;
+  document.getElementById('zoomPrice').textContent = r.close.toLocaleString();
+  const decBadge = document.getElementById('zoomDecision');
+  const decCls = r.dec.toLowerCase();
+  decBadge.innerHTML = `<span class="dec-pill ${decCls}" style="font-size:10px;padding:4px 10px">${r.dec} · ${r.reason}</span>`;
+
+  const profit = r.regime==='BULL' ? 1.2 : r.regime==='BEAR' ? 2.0 : 1.5;
+  const stop   = r.regime==='BULL' ? 2.0 : r.regime==='BEAR' ? 1.2 : 1.5;
+  const upper = Math.round(r.close + profit * r.atr);
+  const lower = Math.round(r.close - stop * r.atr);
+  const isExec = r.dec === 'EXECUTE';
+  const isSkip = r.dec === 'SKIP' || r.dec === 'BLOCKED';
+
+  layersEl.innerHTML = `
+    <div class="layer">
+      <div class="layer-tag">L1</div>
+      <div class="layer-body">
+        <div><span class="k">regime</span> <span class="${r.regime==='BULL'?'g':r.regime==='BEAR'?'r':'a'}">${r.regime}</span> <span class="k">· ATR(14)</span> <span class="v">${r.atr}</span> <span class="k">· shift-by-1</span> <span class="g">✓</span></div>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer-tag">L2</div>
+      <div class="layer-body">
+        <div><span class="k">features</span> <span class="v">ret_1h, ret_6h, rsi_14, macd_hist, vol_ratio…</span> <span class="k">(top-30 SHAP)</span></div>
+        <div><span class="k">primary</span> ${r.p1==null?'<span class="v">—</span> (in position)':`<span class="b">P1 = ${r.p1.toFixed(2)}</span>`} <span class="k">· barrier</span> <span class="g">+${profit}·ATR</span> <span class="k">/</span> <span class="r">−${stop}·ATR</span></div>
+        <div><span class="k">profit</span> <span class="v">${upper.toLocaleString()}</span> <span class="k">· stop</span> <span class="v">${lower.toLocaleString()}</span></div>
+      </div>
+    </div>
+    <div class="layer ${isExec?'active':''}">
+      <div class="layer-tag">L3</div>
+      <div class="layer-body">
+        <div><span class="k">regime gate</span> <span class="${r.regime==='BULL'?'g':r.regime==='BEAR'?'r':'a'}">${r.regime} → ${r.regime==='BULL'?'LONG':r.regime==='BEAR'?'SHORT':'BOTH'} only</span> ${isSkip&&r.reason==='META_LOW'?'<span class="g">✓</span>':''}</div>
+        <div><span class="k">meta</span> ${r.p2==null?'<span class="v">—</span>':`<span class="p">P2 = ${r.p2.toFixed(2)}</span> ${r.p2>=0.55?'<span class="k">≥ 0.55 →</span> <span class="g">EXECUTE</span>':'<span class="r">&lt; 0.55 → SKIP</span>'}`}</div>
+        ${isExec?`<div><span class="k">size</span> <span class="v">${r.p2>=0.8?'1.50×':r.p2>=0.65?'1.00×':'0.25×'}</span></div>`:''}
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer-tag">L4</div>
+      <div class="layer-body">
+        <div><span class="k">risk gate</span> ${r.dec==='BLOCKED'?'<span class="r">BLOCKED · daily cap</span>':'<span class="g">concurrent 0/3 ✓ · daily 0.00% &gt; −3% ✓</span>'}</div>
+        ${isExec?`<div><span class="k">risk</span> <span class="v">100 USDT</span> <span class="k">· pos</span> <span class="v">0.0303 BTC</span></div><div><span class="k">approval token</span> <span class="g">✓</span> <span class="k">→ router.submit()</span></div>`:''}
+        ${r.dec==='EXIT'?`<div><span class="k">exit</span> <span class="a">${r.reason}</span></div>`:''}
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer-tag">L5</div>
+      <div class="layer-body">
+        <div><span class="k">log</span> <span class="v">{ bar, regime, P1, P2, decision, size, hash a3f9c2… }</span></div>
+        <div><span class="k">alert</span> <span class="v">${r.dec==='BLOCKED'?'<span class="r">daily cap hit</span>':'none'}</span></div>
+      </div>
+    </div>
+  `;
+}
+
+/* ── RENDER DECISION TREE ── */
+const treeEl = document.getElementById('tree');
+function renderTree(){
+  const r = feed.find(x => x.id === selectedId);
+  const isExec = r.dec === 'EXECUTE';
+  const isHold = r.dec === 'HOLD';
+  const isExit = r.dec === 'EXIT';
+  const isSkip = r.dec === 'SKIP';
+  const isBlocked = r.dec === 'BLOCKED';
+
+  let html = '';
+  html += `<div class="tree-node pass"><span class="nd"></span><span class="lbl">L1 data + regime</span><span class="sub">${r.regime}</span></div>`;
+  html += `<div class="tree-branch">`;
+
+  if(isHold){
+    html += `<div class="tree-node hold"><span class="nd"></span><span class="lbl">in position</span><span class="sub">${r.reason}</span></div>`;
+    html += `<div class="tree-branch"><div class="tree-node hold"><span class="nd"></span><span class="lbl">await exit</span><span class="sub">barrier / flip</span></div></div>`;
+  } else if(isExit){
+    html += `<div class="tree-node pass"><span class="nd"></span><span class="lbl">exit check</span><span class="sub">${r.reason}</span></div>`;
+    html += `<div class="tree-branch"><div class="tree-node pass"><span class="nd"></span><span class="lbl">flatten position</span><span class="sub">market</span></div></div>`;
+  } else {
+    html += `<div class="tree-node pass"><span class="nd"></span><span class="lbl">regime gate</span><span class="sub">allowed</span></div>`;
+    html += `<div class="tree-branch">`;
+    if(isSkip && r.reason==='META_LOW'){
+      html += `<div class="tree-node fail"><span class="nd"></span><span class="lbl">meta ≥ 0.55</span><span class="sub">${r.p2.toFixed(2)} ✗</span></div>`;
+      html += `<div class="tree-branch"><div class="tree-node fail"><span class="nd"></span><span class="lbl">SKIP · META_LOW</span><span class="sub">killed</span></div></div>`;
+    } else if(isBlocked){
+      html += `<div class="tree-node pass"><span class="nd"></span><span class="lbl">meta ≥ 0.55</span><span class="sub">${r.p2.toFixed(2)}</span></div>`;
+      html += `<div class="tree-branch"><div class="tree-node fail"><span class="nd"></span><span class="lbl">risk gate</span><span class="sub">daily cap ✗</span></div><div class="tree-branch"><div class="tree-node fail"><span class="nd"></span><span class="lbl">BLOCKED · DAILY_CAP</span><span class="sub">halt</span></div></div></div>`;
+    } else if(isExec){
+      html += `<div class="tree-node pass"><span class="nd"></span><span class="lbl">meta ≥ 0.55</span><span class="sub">${r.p2.toFixed(2)}</span></div>`;
+      html += `<div class="tree-branch"><div class="tree-node pass"><span class="nd"></span><span class="lbl">risk gate</span><span class="sub">0/3 · −0.0%</span></div><div class="tree-branch"><div class="tree-node pass"><span class="nd"></span><span class="lbl">approval token</span><span class="sub">${r.p2>=0.8?'1.50×':r.p2>=0.65?'1.00×':'0.25×'}</span></div><div class="tree-branch"><div class="tree-node pass"><span class="nd"></span><span class="lbl">fill + log</span><span class="sub">${r.close.toLocaleString()}</span></div></div></div></div>`;
+    }
+    html += `</div>`;
+  }
+
+  html += `</div>`;
+  html += `<div class="tree-sep"></div>`;
+  html += `<div class="tree-node fail"><span class="nd"></span><span class="lbl">counter-trend path</span><span class="sub">killed by regime</span></div>`;
+  html += `<div class="tree-node fail"><span class="nd"></span><span class="lbl">low-confidence path</span><span class="sub">killed by meta</span></div>`;
+  html += `<div class="tree-node fail"><span class="nd"></span><span class="lbl">cap-breach path</span><span class="sub">killed by risk</span></div>`;
+
+  treeEl.innerHTML = html;
+}
+
+/* ── RENDER BACKTEST GRID ── */
+const btData = [
+  {k:'Profit Factor',    v:'1.63',  s:'ok'},
+  {k:'Expectancy',       v:'+0.31%',s:'ok'},
+  {k:'Win rate',         v:'52.4%', s:'ok'},
+  {k:'Max drawdown',     v:'−17.8%',s:'ok'},
+  {k:'Avg win / loss',   v:'1.48',  s:'ok'},
+  {k:'OOS degradation',  v:'11%',   s:'ok'},
+  {k:'Single-fold max',  v:'28%',   s:'ok'},
+  {k:'Total trades',     v:'412',   s:'ok'},
+];
+function renderBacktest(){
+  const g = document.getElementById('btGrid');
+  g.innerHTML = btData.map(d => `<div class="bt-item"><span class="k">${d.k}</span><span class="v ${d.s}">${d.v}</span></div>`).join('');
+}
+
+/* ── EQUITY CHART ── */
+function renderEquityChart(){
+  const svg = document.getElementById('equityChart');
+  const W = 600, H = 140, pad = 10;
+  const pts = [];
+  let eq = 10000;
+  for(let i=0;i<60;i++){
+    eq += (Math.random()-0.47)*35;
+    eq = Math.max(9400, Math.min(10800, eq));
+    pts.push(eq);
+  }
+  const min = Math.min(...pts), max = Math.max(...pts);
+  const x = i => pad + (i/(pts.length-1))*(W-pad*2);
+  const y = v => H - pad - ((v-min)/(max-min))*(H-pad*2);
+  const line = pts.map((v,i) => `${i===0?'M':'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const area = `${line} L${x(pts.length-1).toFixed(1)},${H-pad} L${x(0).toFixed(1)},${H-pad} Z`;
+
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="eqGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="rgba(61,214,140,.35)"/>
+        <stop offset="100%" stop-color="rgba(61,214,140,0)"/>
+      </linearGradient>
+      <linearGradient id="eqLine" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#3dd68c"/>
+        <stop offset="100%" stop-color="#2dd4bf"/>
+      </linearGradient>
+    </defs>
+    <path d="${area}" fill="url(#eqGrad)"/>
+    <path d="${line}" fill="none" stroke="url(#eqLine)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${x(pts.length-1).toFixed(1)}" cy="${y(pts[pts.length-1]).toFixed(1)}" r="3.5" fill="#3dd68c" stroke="#06080d" stroke-width="1.5"/>
+  `;
+}
+
+/* ── LIVE TICKERS (cosmetic) ── */
+let eqVal = 10000;
+setInterval(() => {
+  eqVal += (Math.random()-0.48)*3;
+  const el = document.getElementById('topEquity');
+  el.textContent = eqVal.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  el.classList.toggle('g', eqVal >= 10000);
+  el.classList.toggle('r', eqVal < 10000);
+}, 2800);
+
+/* ── TOAST ── */
+let toastTimer;
+function toast(title, body, type='ok'){
+  const t = document.getElementById('toast');
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastTitle').style.color = type==='ok' ? 'var(--green)' : type==='warn' ? 'var(--amber)' : 'var(--red)';
+  document.getElementById('toastBody').textContent = body;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+/* ── RUN BACKTEST BUTTON ── */
+document.getElementById('runBacktest').addEventListener('click', () => {
+  const btn = document.getElementById('runBacktest');
+  btn.textContent = '⟳ running…';
+  btn.disabled = true;
+  const verdict = document.getElementById('verdict');
+  verdict.style.opacity = '.4';
+  let step = 0;
+  const iv = setInterval(() => {
+    step++;
+    toast('BACKTEST', `fold ${step}/24 · walk-forward`, 'info');
+    if(step >= 5){
+      clearInterval(iv);
+      btn.textContent = '▶ run';
+      btn.disabled = false;
+      verdict.style.opacity = '1';
+      toast('BACKTEST', 'all metrics pass · promote to paper', 'ok');
+    }
+  }, 420);
+});
+
+/* ── INIT ── */
+renderFeed();
+renderZoom();
+renderTree();
+renderBacktest();
+renderEquityChart();
+
+/* ── AUTO-CYCLE HIGHLIGHT (cosmetic) ── */
+setInterval(() => {
+  const next = (selectedId + 1) % feed.length;
+  selectBar(next);
+}, 6000);
+
+/* ── INITIAL TOAST ── */
+setTimeout(() => toast('AEGIS-Q', 'paper mode · 12 bars loaded · shields active', 'ok'), 600);
+</script>
+</body>
+</html>
